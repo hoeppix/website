@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallo</title>
+<style>
+body{font-family:sans-serif;text-align:center;margin:0;padding:2rem 1rem;background:#f4f4f4}
+img{max-width:100%;max-height:70vh;border-radius:8px}
+</style>
+</head>
+<body>
+<h1 id="ueberschrift"></h1>
+<img id="bild" alt="">
+<p id="text"></p>
+<script>
+fetch("inhalt.json")
+  .then(r => r.json())
+  .then(d => {
+    document.title = d.ueberschrift;
+    document.getElementById("ueberschrift").textContent = d.ueberschrift;
+    document.getElementById("bild").src = d.bild;
+    document.getElementById("text").textContent = d.text;
+  });
+</script>
+</body>
+</html>
